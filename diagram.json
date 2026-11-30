@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "author": "Wijana Putra",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -105.3, "left": 311.4, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 198.4,
+      "left": 293.6,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:5V", "red", [ "v19.2", "h-144", "v-211.2", "h-192", "v278.4" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-297.6", "v-9.5" ] ],
+    [ "esp:12", "dht1:SDA", "green", [ "v0", "h-43.01", "v-201.6", "h316.8", "v96", "h48" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "v57.6", "h-230.4", "v-38.4" ] ],
+    [ "esp:GND.2", "lcd1:GND", "black", [ "v201.6", "h196.84" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-163.2", "v-172.6" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-144", "v0.3" ] ]
+  ],
+  "dependencies": {}
+}
